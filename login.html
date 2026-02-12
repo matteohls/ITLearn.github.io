@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IT Learn | Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="login.css" />
+
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="logo">
+    <img src="favicon.ico" alt="IT Learn logo">
+    <span>IT Learn</span>
+  </div>
+  <a href="index.html" class="back-link">← Back to home</a>
+</header>
+
+<main class="hero">
+  <div class="login-card">
+    <span class="badge">Welcome back</span>
+    <h1>Login to <span>IT Learn</span></h1>
+    <p class="subtitle">Continue learning without frustration.</p>
+
+    <form id="login-form">
+      <div class="field">
+        <label>Email</label>
+        <input
+          type="email"
+          name="email"
+          placeholder="example@example.com"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="********"
+          required
+        />
+      </div>
+
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAACDEaJSXddDZ6jRf"></div>
+
+      <button type="submit" class="primary-btn">Login</button>
+    </form>
+
+    <div class="divider"><span>OR</span></div>
+
+    <div class="oauth-container">
+      <button class="oauth google" id="google-login">
+        <img src="https://files.itlearn.be/images/branding/icons/Google.png">
+        <span>Continue with Google</span>
+      </button>
+
+      <button class="oauth github" id="github-login">
+        <img src="https://files.itlearn.be/images/branding/icons/GitHub.png">
+        <span>Continue with GitHub</span>
+      </button>
+
+      <button class="oauth discord" id="discord-login">
+        <img src="https://files.itlearn.be/images/branding/icons/discord.png">
+        <span>Continue with Discord</span>
+      </button>
+    </div>
+
+    <p class="footer-text">
+      No account yet? <a href="signup.html">Create one</a>
+    </p>
+  </div>
+</main>
+
+<script>
+const API_BASE = "https://itlearn.pythonanywhere.com";
+
+/* EMAIL + PASSWORD LOGIN */
+document.getElementById("login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.target;
+  const email = form.email.value.trim();
+  const password = form.password.value;
+  const button = form.querySelector("button");
+
+  const turnstileToken = window.turnstile?.getResponse();
+  if (!turnstileToken) {
+    alert("Please complete the security check.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Logging in...";
+
+  try {
+    const res = await fetch(`${API_BASE}/api/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({
+        email,
+        password,
+        turnstile_token: turnstileToken
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.message || "Invalid login");
+    }
+
+    window.location.href = "index.html";
+
+  } catch (err) {
+    alert(err.message);
+    button.disabled = false;
+    button.textContent = "Login";
+    turnstile.reset();
+  }
+});
+
+/* OAUTH */
+function initOAuth(provider, id) {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    btn.textContent = `Connecting to ${provider}...`;
+
+    try {
+      const redirectTo = `${location.origin}/oauth-callback.html?provider=${provider}`;
+      const res = await fetch(`${API_BASE}/api/oauth/${provider}/start`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ redirect_to: redirectTo })
+      });
+
+      const data = await res.json();
+      if (!data.url) throw new Error();
+
+      location.href = data.url;
+    } catch {
+      alert(`Could not start ${provider} login`);
+      location.reload();
+    }
+  });
+}
+
+initOAuth("google", "google-login");
+initOAuth("github", "github-login");
+initOAuth("discord", "discord-login");
+</script>
+
+</body>
+</html>

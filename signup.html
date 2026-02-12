@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signup - IT Learn</title>
+  <link rel="stylesheet" href="signup.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-container">
+    <img src="favicon.ico" alt="IT Learn logo" class="favicon" />
+    <span class="logo-text">IT Learn</span>
+  </div>
+  <a href="index.html" class="back-button" aria-label="Back to home">
+    <span aria-hidden="true">&times;</span>
+  </a>
+</header>
+
+<div class="container" role="main" aria-label="Signup form">
+  <small>Welcome!</small>
+  <h1>Create your <span>IT Learn</span> account</h1>
+  <p class="subtitle">Join us and start learning without frustration.</p>
+
+  <form id="signup-form" autocomplete="off" novalidate>
+    <label for="email">Email address</label>
+    <input id="email" type="email" name="email" placeholder="example@example.com" required />
+
+    <label for="password">Password</label>
+    <div class="password-wrapper">
+      <input id="password" type="password" name="password" placeholder="Enter password" required minlength="8" />
+      <button type="button" aria-label="Toggle password visibility" class="password-toggle" onclick="togglePasswordVisibility('password', this)">
+        👁️
+      </button>
+    </div>
+
+    <label for="confirm-password">Confirm Password</label>
+    <div class="password-wrapper">
+      <input id="confirm-password" type="password" name="confirm-password" placeholder="Re-enter password" required minlength="8" />
+      <button type="button" aria-label="Toggle password visibility" class="password-toggle" onclick="togglePasswordVisibility('confirm-password', this)">
+        👁️
+      </button>
+    </div>
+
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <div class="or-divider" aria-hidden="true">OR</div>
+
+  <div class="oauth-buttons">
+    <button class="btn-oauth google" type="button" aria-label="Sign up with Google">
+      <img src="https://files.itlearn.be/images/branding/icons/Google.png" alt="googlelogo" />
+      Continue with Google
+    </button>
+
+    <button class="btn-oauth github" type="button" aria-label="Sign up with GitHub">
+      <img src="oauth-logos/github.png" alt="githublogo" />
+      Continue with GitHub
+    </button>
+
+    <button class="btn-oauth discord" type="button" aria-label="Sign up with Discord">
+      <img src="oauth-logos/discord.png" alt="discordlogo" />
+      Continue with Discord
+    </button>
+  </div>
+
+  <p class="redirect-text">
+    Already have an account? <a href="login.html">Log in</a>
+  </p>
+</div>
+
+<script>
+document.getElementById('signup-form').addEventListener('submit', function(e) {
+  e.preventDefault(); // voorkom direct verzenden
+
+  const password = document.getElementById('password').value.trim();
+  const confirmPassword = document.getElementById('confirm-password').value.trim();
+
+  if (password !== confirmPassword) {
+    alert('The passwords do not match!');
+    return;
+  }
+
+  this.submit();
+});
+</script>
+
+</body>
+</html>

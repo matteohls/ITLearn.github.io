@@ -1,0 +1,141 @@
+//this beatiful page was created by the amazing @matteohls
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Learn</title>
+  <link rel="stylesheet" href="index.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container nav-inner">
+
+    <div class="logo">
+      <img src="favicon.ico" alt="IT Learn logo">
+      <span>IT Learn</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="learn/index.html">Courses</a>
+      <a href="https://discord.gg/VzeWrRBb8n">Official Discord server</a>
+      <a href="about-us/about-us.html">About</a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="login.html" class="login">Login</a>
+      <a href="signup.html" class="btn primary">Start for free</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-content">
+
+    <span class="badge">Trusted by students all over the world.</span>
+
+    <h1>
+      Learn to code
+      <br>
+      <span>without frustration.</span>
+    </h1>
+
+    <p>
+      Interactive coding lessons, gamification, and a supportive community
+      built for complete beginners.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="login.html" class="btn primary">Start learning for free</a>
+      <a href="#how-it-works" class="btn secondary">See how it works</a>
+    </div>
+
+    <div class="stats">
+      <div>
+        <strong>10+</strong>
+        <br>
+        <span>Active learners</span>
+      </div>
+      <div>
+        <strong>100+</strong>
+        <span>Countries reached</span>
+      </div>
+      <div>
+        <strong>40+</strong> 
+        <br>
+        <span>Interactive exercises</span>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="container">
+
+    <h2 class="section-title">How IT Learn works</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Done with the old way?</h3>
+        <p>Skip boring lectures and stop learning alone.</p>
+      </div>
+
+      <div class="card">
+        <h3>Choose a course</h3>
+        <p>Start with Python, HTML or CSS. No experience needed.</p>
+      </div>
+
+      <div class="card">
+        <h3>Build real projects</h3>
+        <p>Apply what you learn and get help from the community.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+
+<div class="footer-left">
+  <p>
+    © 2025-2026 IT Learn ·
+    <a href="mailto:abuse-ithelp-be@googlegroups.com">
+      Report abuse
+    </a>
+  </p>
+</div>
+
+
+    <div class="footer-center">
+      <a href="/terms/index.html">Terms</a>
+      <a href="/privacy/index.html">Privacy Policy</a>
+    </div>
+
+    <div class="footer-right">
+      <img src="favicon.ico" alt="IT Learn logo">
+      <span>Built with love in Belgium</span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const nav = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
+
+
+</body>
+</html>

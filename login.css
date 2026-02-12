@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(99,102,241,0.18), transparent),
+    linear-gradient(135deg, #0f172a 0%, #020617 85%);
+  color: #f8fafc;
+}
+
+/* Top bar */
+.top-bar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.2rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.logo img {
+  width: 28px;
+}
+
+.back-link {
+  color: #c7d2fe;
+  text-decoration: none;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 6rem 1.5rem 2rem;
+}
+
+/* Card */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem;
+  border-radius: 20px;
+  background: rgba(15,23,42,0.75);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px rgba(2,6,23,0.7);
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(99,102,241,0.15);
+  color: #c7d2fe;
+  font-size: 0.8rem;
+}
+
+.login-card h1 {
+  font-size: 2rem;
+}
+
+.login-card h1 span {
+  color: #93c5fd;
+}
+
+.subtitle {
+  margin: 0.6rem 0 1.6rem;
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+
+/* Inputs */
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.field input {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+
+.field input:focus {
+  outline: 2px solid #6366f1;
+}
+
+.cf-turnstile {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+/* Button */
+.primary-btn {
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: white;
+}
+
+/* Divider */
+.divider {
+  margin: 1.5rem 0;
+  position: relative;
+  text-align: center;
+}
+
+.divider span {
+  background: rgba(15,23,42,0.75);
+  padding: 0 0.6rem;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* OAuth */
+.oauth-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.oauth {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-weight: 600;
+}
+
+.oauth img {
+  width: 22px;
+  height: 22px;
+}
+
+.oauth.google {
+  background: #fff;
+  color: #000;
+}
+
+.oauth.github {
+  background: #405575;
+  color: #dde5ec;
+}
+
+.oauth.github img {
+  filter: invert(1);
+}
+
+.oauth.discord {
+  background: #4752c4;
+  color: #fff;
+}
+
+/* Footer */
+.footer-text {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.footer-text a {
+  color: #a5b4fc;
+  text-decoration: none;
+}
